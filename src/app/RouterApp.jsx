@@ -7,6 +7,7 @@ import { MessagesProvider } from '../contexts/MessagesContext'
 import { CollectionsProvider } from '../contexts/CollectionsContext'
 import PrivateRoute from '../components/Commons/PrivateRoute'
 import DefaultLayout from '../layouts/DefaultLayout'
+import AriaRouterProvider from './AriaRouterProvider'
 import HomePage from '../pages/HomePage'
 import AddAlbumPage from '../pages/AddAlbumPage'
 import AlbumDetailsPage from '../pages/AlbumDetailsPage'
@@ -36,109 +37,111 @@ const RouterApp = () => {
             <ConversationsProvider>
               <MessagesProvider>
                 <Router>
-                  <DefaultLayout>
-                    <Routes>
-                      <Route path="/" element={<HomePage />} />
-                      <Route path="/followers" element={<FollowersPage />} />
-                      <Route path="/following" element={<FollowingPage />} />
-                      <Route
-                        path="/user/:userId"
-                        element={<UserProfilePage />}
-                      />
-                      <Route path="/feed" element={<FeedPage />} />
-                      <Route
-                        path="/add-album"
-                        element={
-                          <PrivateRoute>
-                            <AddAlbumPage />
-                          </PrivateRoute>
-                        }
-                      />
-                      <Route
-                        path="/albums"
-                        element={
-                          <PrivateRoute>
-                            <UserAlbumsPage />
-                          </PrivateRoute>
-                        }
-                      />
-                      <Route path="/album/:id" element={<AlbumDetailsPage />} />
-                      <Route
-                        path="/add-collection"
-                        element={
-                          <PrivateRoute>
-                            <AddCollectionPage />
-                          </PrivateRoute>
-                        }
-                      />
-                      <Route
-                        path="/edit-collection/:id"
-                        element={
-                          <PrivateRoute>
-                            <EditCollectionPage />
-                          </PrivateRoute>
-                        }
-                      />
-                      <Route
-                        path="/collection/:id"
-                        element={
-                          <PrivateRoute>
-                            <CollectionDetailsPage />
-                          </PrivateRoute>
-                        }
-                      />
-                      <Route
-                        path="/collections"
-                        element={
-                          <PrivateRoute>
-                            <UserCollectionsPage />
-                          </PrivateRoute>
-                        }
-                      />
-                      <Route path="/login" element={<LoginPage />} />
-                      <Route path="/register" element={<RegisterPage />} />
-                      <Route
-                        path="/profile"
-                        element={
-                          <PrivateRoute>
-                            <UserDetailsPage />
-                          </PrivateRoute>
-                        }
-                      />
-                      <Route
-                        path="/edit-profile"
-                        element={
-                          <PrivateRoute>
-                            <EditProfilePage />
-                          </PrivateRoute>
-                        }
-                      />
-                      <Route
-                        path="/messages"
-                        element={
-                          <PrivateRoute>
-                            <UserConversationsPage />
-                          </PrivateRoute>
-                        }
-                      />
-                      <Route
-                        path="/messages/:conversationId"
-                        element={
-                          <PrivateRoute>
-                            <UserMessagesPage />
-                          </PrivateRoute>
-                        }
-                      />
-                      <Route
-                        path="/wishlist"
-                        element={
-                          <PrivateRoute>
-                            <WishlistPage />
-                          </PrivateRoute>
-                        }
-                      />
-                    </Routes>
-                  </DefaultLayout>
+                  <AriaRouterProvider>
+                    <DefaultLayout>
+                      <Routes>
+                        <Route path="/" element={<HomePage />} />
+                        <Route path="/followers" element={<FollowersPage />} />
+                        <Route path="/following" element={<FollowingPage />} />
+                        <Route
+                          path="/user/:userId"
+                          element={<UserProfilePage />}
+                        />
+                        <Route path="/feed" element={<FeedPage />} />
+                        <Route
+                          path="/add-album"
+                          element={
+                            <PrivateRoute>
+                              <AddAlbumPage />
+                            </PrivateRoute>
+                          }
+                        />
+                        <Route
+                          path="/albums"
+                          element={
+                            <PrivateRoute>
+                              <UserAlbumsPage />
+                            </PrivateRoute>
+                          }
+                        />
+                        <Route path="/album/:id" element={<AlbumDetailsPage />} />
+                        <Route
+                          path="/add-collection"
+                          element={
+                            <PrivateRoute>
+                              <AddCollectionPage />
+                            </PrivateRoute>
+                          }
+                        />
+                        <Route
+                          path="/edit-collection/:id"
+                          element={
+                            <PrivateRoute>
+                              <EditCollectionPage />
+                            </PrivateRoute>
+                          }
+                        />
+                        <Route
+                          path="/collection/:id"
+                          element={
+                            <PrivateRoute>
+                              <CollectionDetailsPage />
+                            </PrivateRoute>
+                          }
+                        />
+                        <Route
+                          path="/collections"
+                          element={
+                            <PrivateRoute>
+                              <UserCollectionsPage />
+                            </PrivateRoute>
+                          }
+                        />
+                        <Route path="/login" element={<LoginPage />} />
+                        <Route path="/register" element={<RegisterPage />} />
+                        <Route
+                          path="/profile"
+                          element={
+                            <PrivateRoute>
+                              <UserDetailsPage />
+                            </PrivateRoute>
+                          }
+                        />
+                        <Route
+                          path="/edit-profile"
+                          element={
+                            <PrivateRoute>
+                              <EditProfilePage />
+                            </PrivateRoute>
+                          }
+                        />
+                        <Route
+                          path="/messages"
+                          element={
+                            <PrivateRoute>
+                              <UserConversationsPage />
+                            </PrivateRoute>
+                          }
+                        />
+                        <Route
+                          path="/messages/:conversationId"
+                          element={
+                            <PrivateRoute>
+                              <UserMessagesPage />
+                            </PrivateRoute>
+                          }
+                        />
+                        <Route
+                          path="/wishlist"
+                          element={
+                            <PrivateRoute>
+                              <WishlistPage />
+                            </PrivateRoute>
+                          }
+                        />
+                      </Routes>
+                    </DefaultLayout>
+                  </AriaRouterProvider>
                 </Router>
               </MessagesProvider>
             </ConversationsProvider>
