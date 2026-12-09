@@ -84,7 +84,9 @@ export const AlbumsProvider = ({ children }) => {
   }
 
   // Función para obtener los álbumes del usuario autenticado sin listener (opcional)
-  const fetchUserAlbums = async () => {
+  // Memoizada: UserAlbumsPage la usa como dependencia de un useEffect. Sin
+  // useCallback cambiaba en cada render y el efecto se repetía sin fin.
+  const fetchUserAlbums = useCallback(async () => {
     if (!currentUser) return
     try {
       const q = query(
@@ -100,7 +102,7 @@ export const AlbumsProvider = ({ children }) => {
     } catch (error) {
       console.error('❌ Error fetching user albums:', error)
     }
-  }
+  }, [currentUser])
 
   // Función para obtener los álbumes del feed (usuarios seguidos)
   const fetchFeedAlbums = useCallback(
