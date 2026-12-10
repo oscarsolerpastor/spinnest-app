@@ -24,8 +24,14 @@ export const AlbumsProvider = ({ children }) => {
   const [feedAlbums, setFeedAlbums] = useState([]) // Álbumes para el feed
   const [currentUser] = useAuthState(auth)
 
-  // Listener en tiempo real para TODOS los álbumes (sin filtro)
+  // Listener en tiempo real para TODOS los álbumes (sin filtro).
+  // Las reglas de Firestore exigen sesión para leer: sin ella no se escucha.
   useEffect(() => {
+    if (!currentUser) {
+      setAllAlbums([])
+      setFeedAlbums([])
+      return
+    }
     const collRef = collection(db, 'albums')
     const unsubscribe = onSnapshot(
       collRef,
@@ -41,7 +47,7 @@ export const AlbumsProvider = ({ children }) => {
       }
     )
     return () => unsubscribe()
-  }, [])
+  }, [currentUser])
 
   // Listener en tiempo real para los álbumes del usuario autenticado
   useEffect(() => {

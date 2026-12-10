@@ -39,6 +39,10 @@ const UserProfilePage = () => {
   }, [allAlbums, selectedUserId])
 
   useEffect(() => {
+    // La ruta es privada, pero en el primer render la sesión aún no está
+    // resuelta: sin usuario no se puede leer nada (reglas de Firestore).
+    if (!currentUser) return
+
     // Obtener los datos del usuario seleccionado
     const fetchUserData = async () => {
       try {

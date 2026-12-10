@@ -11,7 +11,10 @@ export const WishlistProvider = ({ children }) => {
   const [currentUser] = useAuthState(auth)
 
   useEffect(() => {
-    if (!currentUser) return
+    if (!currentUser) {
+      setWishlist([])
+      return
+    }
 
     const q = query(
       collection(db, 'wishlist'),

@@ -23,7 +23,11 @@ export const ConversationsProvider = ({ children }) => {
   const [unreadCount, setUnreadCount] = useState(0)
 
   useEffect(() => {
-    if (!user) return
+    if (!user) {
+      setConversations([])
+      setUnreadCount(0)
+      return
+    }
 
     const fetchConversations = async () => {
       const convos = await getConversationsByUser(user.uid)

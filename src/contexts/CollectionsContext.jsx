@@ -15,21 +15,33 @@ const CollectionsContext = createContext()
 
 export const CollectionsProvider = ({ children }) => {
   const [collections, setCollections] = useState([])
-  useAuthState(auth)
+  const [currentUser] = useAuthState(auth)
 
+  // Las reglas de Firestore exigen sesión para leer: sin ella no se escucha.
   useEffect(() => {
+    if (!currentUser) {
+      setCollections([])
+      return
+    }
+
     const q = query(collection(db, 'collections'))
 
-    const unsubscribe = onSnapshot(q, snapshot => {
-      const data = snapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data()
-      }))
-      setCollections(data)
-    })
+    const unsubscribe = onSnapshot(
+      q,
+      snapshot => {
+        const data = snapshot.docs.map(doc => ({
+          id: doc.id,
+          ...doc.data()
+        }))
+        setCollections(data)
+      },
+      error => {
+        console.error('❌ Error en onSnapshot de colecciones:', error)
+      }
+    )
 
     return () => unsubscribe()
-  }, [])
+  }, [currentUser])
 
   const addCollection = async (collectionData, user) => {
     const docId = await createCollectionAPI(collectionData, user)
