@@ -7,7 +7,7 @@ import {
   sendEmailVerification
 } from 'firebase/auth'
 import { useNavigate } from 'react-router-dom'
-import { Button, Message } from '@oscarsolerpastor/spinnest-ds'
+import { Button, Message, TextField } from '@oscarsolerpastor/spinnest-ds'
 import { auth, db } from '../../services/firebase'
 import { useAuthState } from 'react-firebase-hooks/auth'
 
@@ -84,42 +84,29 @@ const EditUser = () => {
   return (
     <form onSubmit={handleSaveChanges} className="space-y-4 max-w-3xl mx-0">
       <h2 className="text-2xl font-medium mb-4">Perfil de usuario</h2>
-      <div>
-        <label className="block text-sm font-medium text-light mb-3">
-          Nombre:
-        </label>
-        <input
-          type="text"
-          value={name}
-          placeholder="Escribe tu nombre"
-          onChange={e => setName(e.target.value)}
-          className="mb-4 p-4 text-lg block w-full border-none rounded bg-darkaccent focus:outline-none focus:ring-2 focus:ring-primary active:outline-none active:ring-2 active:ring-primary"
-        />
-      </div>
-      <div>
-        <label className="block text-sm font-medium text-light mb-3">
-          Email:
-        </label>
-        <input
-          type="email"
-          value={email}
-          placeholder="Escribe tu email"
-          onChange={e => setEmail(e.target.value)}
-          className="mb-4 p-4 text-lg block w-full border-none rounded bg-darkaccent focus:outline-none focus:ring-2 focus:ring-primary active:outline-none active:ring-2 active:ring-primary"
-        />
-      </div>
-      <div>
-        <label className="block text-sm font-medium text-light mb-3">
-          Contraseña:
-        </label>
-        <input
-          type="password"
-          value={password}
-          placeholder="Escribe aquí tu contraseña"
-          onChange={e => setPassword(e.target.value)}
-          className="mb-4 p-4 text-lg block w-full border-none rounded bg-darkaccent focus:outline-none focus:ring-2 focus:ring-primary active:outline-none active:ring-2 active:ring-primary"
-        />
-      </div>
+      <TextField
+        label="Nombre"
+        value={name}
+        onChange={setName}
+        placeholder="Escribe tu nombre"
+        autoComplete="name"
+      />
+      <TextField
+        label="Email"
+        type="email"
+        value={email}
+        onChange={setEmail}
+        placeholder="Escribe tu email"
+        autoComplete="email"
+      />
+      <TextField
+        label="Contraseña"
+        type="password"
+        value={password}
+        onChange={setPassword}
+        placeholder="Escribe aquí tu contraseña"
+        autoComplete="new-password"
+      />
       {error && <Message message={error} />}
       <div className="mt-2 flex flex-wrap gap-2">
         <Button type="submit" label="Guardar cambios" />

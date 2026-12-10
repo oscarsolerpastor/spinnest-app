@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { signInWithEmailAndPassword } from 'firebase/auth'
 import { auth } from '../services/firebase'
 import { useNavigate } from 'react-router-dom'
-import { Button, Link, Message } from '@oscarsolerpastor/spinnest-ds'
+import { Button, Link, Message, TextField } from '@oscarsolerpastor/spinnest-ds'
 import { useAuthState } from 'react-firebase-hooks/auth'
 
 const LoginPage = () => {
@@ -43,34 +43,27 @@ const LoginPage = () => {
         Organiza y comparte tu colección de discos con tus amigos
       </p>
       <form onSubmit={handleLogin} className="space-y-4">
-        <h2 className="text-2xl font-medium mb-2">Inico de sesión</h2>
-        <div>
-          <label className="block text-sm font-medium text-light mb-3">
-            Email:
-          </label>
-          <input
-            type="email"
-            value={email}
-            placeholder="Escribe tu email"
-            onChange={e => setEmail(e.target.value)}
-            required
-            className="mb-4 p-4 text-lg block w-full border-none rounded bg-darkaccent focus:outline-none focus:ring-2 focus:ring-primary active:outline-none active:ring-2 active:ring-primary"
-          />
-        </div>
-        <div>
-          <label className="block text-sm font-medium text-light mb-3">
-            Contraseña:
-          </label>
-          <input
-            type="contraseña"
-            value={password}
-            placeholder="Escribe tu contraseña"
-            onChange={e => setPassword(e.target.value)}
-            required
-            className="mb-4 p-4 text-lg block w-full border-none rounded bg-darkaccent focus:outline-none focus:ring-2 focus:ring-primary active:outline-none active:ring-2 active:ring-primary"
-          />
-        </div>
+        <h2 className="text-2xl font-medium mb-2">Inicio de sesión</h2>
+        <TextField
+          label="Email"
+          type="email"
+          value={email}
+          onChange={setEmail}
+          placeholder="Escribe tu email"
+          autoComplete="email"
+          isRequired
+        />
+        <TextField
+          label="Contraseña"
+          type="password"
+          value={password}
+          onChange={setPassword}
+          placeholder="Escribe tu contraseña"
+          autoComplete="current-password"
+          isRequired
+        />
         {error && <Message message={error} />}
+        {/* Sin ancho completo hasta decidirlo: oscarsolerpastor/spinnest-ds#29 */}
         <div className="mt-2">
           <Button
             type="submit"
