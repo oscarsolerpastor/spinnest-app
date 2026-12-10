@@ -1,6 +1,6 @@
 import { createContext, useContext, useState } from 'react'
 import { useAuthState } from 'react-firebase-hooks/auth'
-import { auth, db, rtdb } from '../services/firebase'
+import { auth, db } from '../services/firebase'
 import {
   doc,
   getDoc,
@@ -10,7 +10,7 @@ import {
   onSnapshot,
   orderBy
 } from 'firebase/firestore'
-import { ref, onValue, remove, set } from 'firebase/database'
+import { clearTyping, onTypingChange, setTyping } from '../services/typing'
 import { addMessage, getMessagesByConversation } from '../services/api'
 
 const MessagesContext = createContext()
@@ -76,12 +76,8 @@ export const MessagesProvider = ({ children }) => {
   const subscribeToTyping = conversationId => {
     if (!user || !conversationId) return
 
-    const typingRef = ref(rtdb, `typing/${conversationId}`)
-    onValue(typingRef, async snapshot => {
-      const typingUsers = snapshot.val() || {}
-      const typingUserIds = Object.keys(typingUsers).filter(
-        uid => uid !== user.uid
-      )
+    onTypingChange(conversationId, async uids => {
+      const typingUserIds = uids.filter(uid => uid !== user.uid)
       setIsTyping(typingUserIds.length > 0)
 
       if (typingUserIds.length > 0) {
@@ -99,26 +95,26 @@ export const MessagesProvider = ({ children }) => {
   const unsubscribeFromTyping = conversationId => {
     if (!user || !conversationId) return
 
-    remove(ref(rtdb, `typing/${conversationId}/${user.uid}`))
+    clearTyping(conversationId, user.uid)
   }
 
   const handleSendMessage = async (conversationId, message) => {
     if (!user || !conversationId || message.trim() === '') return
 
     await addMessage(conversationId, user.uid, message)
-    remove(ref(rtdb, `typing/${conversationId}/${user.uid}`))
+    clearTyping(conversationId, user.uid)
   }
 
   const handleTyping = conversationId => {
     if (!user || !conversationId) return
 
-    set(ref(rtdb, `typing/${conversationId}/${user.uid}`), true)
+    setTyping(conversationId, user.uid)
   }
 
   const handleBlur = conversationId => {
     if (!user || !conversationId) return
 
-    remove(ref(rtdb, `typing/${conversationId}/${user.uid}`))
+    clearTyping(conversationId, user.uid)
   }
 
   return (
