@@ -1,9 +1,17 @@
 import { useEffect, useState } from 'react'
-import CollectionItem from './CollectionItem'
+import { useAuthState } from 'react-firebase-hooks/auth'
+import { auth } from '../../services/firebase'
 import { useCollections } from '../../contexts/CollectionsContext'
-import { Message } from '@oscarsolerpastor/spinnest-ds'
+import { CollectionCard, Message } from '@oscarsolerpastor/spinnest-ds'
 
-const CollectionsList = ({ userId, collections, onClick, allUsers }) => {
+// headingLevel: nivel del nombre de cada colección, uno por debajo del título de la sección.
+const CollectionsList = ({
+  userId,
+  collections,
+  allUsers,
+  headingLevel = 3
+}) => {
+  const [currentUser] = useAuthState(auth)
   const [collectionsState, setCollectionsState] = useState(collections || [])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -59,10 +67,18 @@ const CollectionsList = ({ userId, collections, onClick, allUsers }) => {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-4 py-4">
       {collectionsState.map(collection => (
-        <CollectionItem
+        <CollectionCard
           key={collection.id}
-          collection={collection}
-          onClick={onClick}
+          name={collection.name}
+          description={collection.description || undefined}
+          covers={(collection.albums || []).map(album => ({
+            src: album.image,
+            alt: album.name
+          }))}
+          href={`/collection/${collection.id}`}
+          showEdit={currentUser?.uid === collection.userId}
+          editHref={`/edit-collection/${collection.id}`}
+          headingLevel={headingLevel}
         />
       ))}
     </div>
