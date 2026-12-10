@@ -1,0 +1,62 @@
+# Comprueba cada PR y cada push a main: lint y build.
+# Si la PR es de Dependabot y sube @oscarsolerpastor/spinnest-ds sin ser major,
+# la fusiona cuando el lint y el build han pasado.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Lint y build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # .npmrc lee el token de GITHUB_PACKAGES_TOKEN para instalar
+      # @oscarsolerpastor/spinnest-ds desde GitHub Packages. Requiere dar
+      # acceso de lectura a este repo en Package settings → Manage Actions access.
+      - run: npm ci
+        env:
+          GITHUB_PACKAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - run: npm run lint
+
+      - run: npm run build
+
+  automerge-ds:
+    name: Fusiona la actualización del sistema de diseño
+    needs: check
+    if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - id: metadata
+        uses: dependabot/fetch-metadata@v2
+
+      # Patch y minor se fusionan solas; las major (cambios que rompen la API)
+      # se quedan abiertas para revisarlas a mano.
+      - if: >-
+          contains(steps.metadata.outputs.dependency-names, '@oscarsolerpastor/spinnest-ds') &&
+          steps.metadata.outputs.update-type != 'version-update:semver-major'
+        run: gh pr merge --squash "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
