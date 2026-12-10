@@ -1,5 +1,5 @@
 import Header from '../components/Commons/Header'
-import Footer from '../components/Commons/Footer'
+import { Footer } from '@oscarsolerpastor/spinnest-ds'
 
 const DefaultLayout = ({ children }) => {
   return (

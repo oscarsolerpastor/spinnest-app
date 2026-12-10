@@ -11,7 +11,7 @@ import {
   addToWishlist,
   removeFromWishlist
 } from '../services/api'
-import { FaHeart, FaRegHeart } from 'react-icons/fa'
+import { Icon } from '@oscarsolerpastor/spinnest-ds'
 import { doc, getDoc } from 'firebase/firestore'
 
 const AlbumDetailsPage = ({ showCollectedBy = true }) => {
@@ -267,7 +267,7 @@ const AlbumDetailsPage = ({ showCollectedBy = true }) => {
               className="mt-4 text-light rounded flex items-center justify-center"
             >
               <span className="mr-2">
-                {isInWishlist ? <FaHeart /> : <FaRegHeart />}
+                {isInWishlist ? <Icon.HeartFilled /> : <Icon.Heart />}
               </span>
               {isInWishlist ? 'Eliminar de wishlist' : 'Añadir a wishlist'}
             </button>

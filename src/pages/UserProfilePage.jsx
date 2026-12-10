@@ -17,7 +17,7 @@ import {
   getCollectionsByUser,
   getFollowingUsers
 } from '../services/api'
-import { FaEnvelope } from 'react-icons/fa'
+import { Icon } from '@oscarsolerpastor/spinnest-ds'
 
 const UserProfilePage = () => {
   const { userId: selectedUserId } = useParams()
@@ -167,7 +167,9 @@ const UserProfilePage = () => {
               onClick={handleSendMessage}
               className="py-2 mt-3 text-light flex items-center"
             >
-              <FaEnvelope className="mr-2" />
+              <span className="mr-2">
+                <Icon.Mail />
+              </span>
               Enviar mensaje
             </button>
           </div>
