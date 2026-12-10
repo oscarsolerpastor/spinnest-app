@@ -10,7 +10,8 @@ const EditCollection = () => {
   const { id } = useParams()
   const navigate = useNavigate()
   const { user } = useUser()
-  const { collections, updateCollection, deleteCollection } = useCollections()
+  const { collections, collectionsLoaded, updateCollection, deleteCollection } =
+    useCollections()
   const [collection, setCollection] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -24,6 +25,7 @@ const EditCollection = () => {
           throw new Error('Colección no encontrada')
         }
         setCollection(data)
+        setError('')
       } catch {
         setError(
           'Hubo un error al cargar la colección. Por favor, inténtalo de nuevo.'
@@ -44,6 +46,9 @@ const EditCollection = () => {
       }
     }
 
+    // Hasta que lleguen la sesión y las colecciones no se puede saber si existe.
+    if (!collectionsLoaded) return
+
     if (user && user.uid) {
       fetchCollection()
       fetchUserAlbums()
@@ -51,7 +56,7 @@ const EditCollection = () => {
       setError('Usuario no autenticado.')
       setLoading(false)
     }
-  }, [id, user, collections])
+  }, [id, user, collections, collectionsLoaded])
 
   const handleSubmit = async collectionData => {
     const updatedCollection = {
@@ -92,7 +97,6 @@ const EditCollection = () => {
 
   return (
     <div className="mx-auto p-4">
-      <h1 className="text-2xl font-medium mb-4">Editar Colección</h1>
       <CollectionForm
         initialName={collection.name}
         initialDescription={collection.description}

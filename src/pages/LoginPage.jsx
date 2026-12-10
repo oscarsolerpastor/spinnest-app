@@ -4,6 +4,7 @@ import { auth } from '../services/firebase'
 import { useNavigate } from 'react-router-dom'
 import { Button, Link, Message, TextField } from '@oscarsolerpastor/spinnest-ds'
 import { useAuthState } from 'react-firebase-hooks/auth'
+import usePageTitle from '../hooks/usePageTitle'
 
 const LoginPage = () => {
   const [email, setEmail] = useState('')
@@ -12,6 +13,8 @@ const LoginPage = () => {
   const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
   const [user] = useAuthState(auth)
+
+  usePageTitle('Iniciar sesión')
 
   useEffect(() => {
     if (user) {

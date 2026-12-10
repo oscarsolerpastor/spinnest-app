@@ -15,12 +15,16 @@ const CollectionsContext = createContext()
 
 export const CollectionsProvider = ({ children }) => {
   const [collections, setCollections] = useState([])
+  // true cuando ha llegado la primera respuesta de Firestore: hasta entonces
+  // una lista vacía no significa «no hay colecciones».
+  const [collectionsLoaded, setCollectionsLoaded] = useState(false)
   const [currentUser] = useAuthState(auth)
 
   // Las reglas de Firestore exigen sesión para leer: sin ella no se escucha.
   useEffect(() => {
     if (!currentUser) {
       setCollections([])
+      setCollectionsLoaded(false)
       return
     }
 
@@ -34,6 +38,7 @@ export const CollectionsProvider = ({ children }) => {
           ...doc.data()
         }))
         setCollections(data)
+        setCollectionsLoaded(true)
       },
       error => {
         console.error('❌ Error en onSnapshot de colecciones:', error)
@@ -66,7 +71,13 @@ export const CollectionsProvider = ({ children }) => {
 
   return (
     <CollectionsContext.Provider
-      value={{ collections, addCollection, updateCollection, deleteCollection }}
+      value={{
+        collections,
+        collectionsLoaded,
+        addCollection,
+        updateCollection,
+        deleteCollection
+      }}
     >
       {children}
     </CollectionsContext.Provider>

@@ -1,10 +1,13 @@
 import { useConversations } from '../contexts/ConversationsContext'
 import { useNavigate } from 'react-router-dom'
 import { auth } from '../services/firebase'
+import usePageTitle from '../hooks/usePageTitle'
 
 const UserConversationsPage = () => {
   const { conversations, markAsRead } = useConversations()
   const navigate = useNavigate()
+
+  usePageTitle('Mensajes')
 
   const handleConversationClick = async conversationId => {
     await markAsRead(conversationId)

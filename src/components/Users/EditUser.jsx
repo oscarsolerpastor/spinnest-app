@@ -83,7 +83,6 @@ const EditUser = () => {
 
   return (
     <form onSubmit={handleSaveChanges} className="space-y-4 max-w-3xl mx-0">
-      <h2 className="text-2xl font-medium mb-4">Perfil de usuario</h2>
       <TextField
         label="Nombre"
         value={name}

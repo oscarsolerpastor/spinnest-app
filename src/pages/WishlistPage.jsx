@@ -5,12 +5,15 @@ import { getWishlist, removeFromWishlist, addToMyAlbums } from '../services/api'
 import AlbumsList from '../components/Albums/AlbumsList'
 import { useWishlist } from '../contexts/WishlistContext'
 import { useAlbums } from '../contexts/AlbumsContext'
+import usePageTitle from '../hooks/usePageTitle'
 
 const WishlistPage = () => {
   const [albums, setAlbums] = useState([])
   const [currentUser] = useAuthState(auth)
   const { wishlist, removeFromWishlistContext } = useWishlist()
   const { addAlbum } = useAlbums()
+
+  usePageTitle('Wishlist')
 
   useEffect(() => {
     if (currentUser) {

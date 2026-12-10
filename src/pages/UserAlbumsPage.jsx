@@ -7,6 +7,7 @@ import { useNavigate } from 'react-router-dom'
 import AlbumsList from '../components/Albums/AlbumsList'
 import { Button, TextField } from '@oscarsolerpastor/spinnest-ds'
 import { albumSortOptions } from '../constants/albumSortOptions'
+import usePageTitle from '../hooks/usePageTitle'
 
 const UserAlbumsPage = () => {
   const { userAlbums, fetchUserAlbums, removeAlbum } = useAlbums()
@@ -15,6 +16,8 @@ const UserAlbumsPage = () => {
   const [sortCriteria, setSortCriteria] = useState('dateAddedDesc')
   const navigate = useNavigate()
   const [setError] = useState('')
+
+  usePageTitle('Tus álbumes')
 
   useEffect(() => {
     if (user) {

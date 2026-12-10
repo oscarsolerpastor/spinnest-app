@@ -18,6 +18,7 @@ import {
 import { useAlbums } from '../contexts/AlbumsContext'
 import AlbumsList from '../components/Albums/AlbumsList'
 import CollectionsList from '../components/Collections/CollectionsList'
+import usePageTitle from '../hooks/usePageTitle'
 
 const FeedPage = () => {
   const { feedAlbums, fetchFeedAlbums } = useAlbums()
@@ -26,6 +27,8 @@ const FeedPage = () => {
   const [following, setFollowing] = useState([])
   const [loadingCollections, setLoadingCollections] = useState(true)
   const [currentUser] = useAuthState(auth)
+
+  usePageTitle('Feed')
 
   useEffect(() => {
     if (!currentUser?.uid) return

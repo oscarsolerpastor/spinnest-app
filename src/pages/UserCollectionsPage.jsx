@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import { Button } from '@oscarsolerpastor/spinnest-ds'
 import CollectionsList from '../components/Collections/CollectionsList'
 import { useCollections } from '../contexts/CollectionsContext'
+import usePageTitle from '../hooks/usePageTitle'
 
 const UserCollectionsPage = () => {
   const [user] = useAuthState(auth)
@@ -13,6 +14,8 @@ const UserCollectionsPage = () => {
   const userCollections = collections.filter(
     collection => collection.userId === user?.uid
   )
+
+  usePageTitle('Tus colecciones')
 
   return (
     <div>

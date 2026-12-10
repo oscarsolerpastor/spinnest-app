@@ -2,9 +2,12 @@ import { addToMyAlbums } from '../services/api'
 import { auth } from '../services/firebase'
 import { useAuthState } from 'react-firebase-hooks/auth'
 import AddAlbum from '../components/Albums/AddAlbum'
+import usePageTitle from '../hooks/usePageTitle'
 
 const AddAlbumPage = () => {
   const [user] = useAuthState(auth)
+
+  usePageTitle('Añadir un álbum')
 
   const handleSaveAlbum = async album => {
     if (!user) {

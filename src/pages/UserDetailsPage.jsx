@@ -5,12 +5,15 @@ import { useAuthState } from 'react-firebase-hooks/auth'
 import { useNavigate } from 'react-router-dom'
 import { Button, Link } from '@oscarsolerpastor/spinnest-ds'
 import { signOut } from 'firebase/auth'
+import usePageTitle from '../hooks/usePageTitle'
 
 const UserDetailsPage = () => {
   const [user] = useAuthState(auth)
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const navigate = useNavigate()
+
+  usePageTitle('Tu perfil')
 
   useEffect(() => {
     if (user) {
@@ -41,7 +44,7 @@ const UserDetailsPage = () => {
 
   return (
     <div>
-      <h2 className="text-2xl font-medium mb-4">Información del Usuario</h2>
+      <h1 className="text-2xl font-medium mb-4">Tu perfil</h1>
       <p className="mb-2">
         <strong>Nombre:</strong> {name}
       </p>
