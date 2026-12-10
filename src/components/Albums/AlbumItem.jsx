@@ -4,7 +4,7 @@ import { addToMyAlbums, removeFromMyAlbums } from '../../services/api'
 import { auth } from '../../services/firebase'
 import { useState, useEffect } from 'react'
 import { useWishlist } from '../../contexts/WishlistContext'
-import { FaHeart, FaRegHeart } from 'react-icons/fa'
+import { Icon } from '@oscarsolerpastor/spinnest-ds'
 
 const AlbumItem = ({
   album,
@@ -158,7 +158,7 @@ const AlbumItem = ({
           className="mt-4 text-light rounded flex items-center justify-center"
         >
           <span className="mr-2">
-            {isInWishlist ? <FaHeart /> : <FaRegHeart />}
+            {isInWishlist ? <Icon.HeartFilled /> : <Icon.Heart />}
           </span>
           {isInWishlist ? 'Eliminar de wishlist' : 'Añadir a wishlist'}
         </button>

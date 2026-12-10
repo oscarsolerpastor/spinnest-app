@@ -12,7 +12,7 @@ import { useAlbums } from '../contexts/AlbumsContext'
 import AlbumsList from '../components/Albums/AlbumsList'
 import CollectionsList from '../components/Collections/CollectionsList'
 import UsersList from '../components/Users/UsersList'
-import { FaChevronDown } from 'react-icons/fa'
+import { Icon } from '@oscarsolerpastor/spinnest-ds'
 
 const ExplorePage = () => {
   const { allAlbums, fetchAllAlbums } = useAlbums()
@@ -132,7 +132,9 @@ const ExplorePage = () => {
             <option value="yearAsc">Año (más antiguos)</option>
             <option value="genre">Género</option>
           </select>
-          <FaChevronDown className="absolute right-5 top-12 mt-1 pointer-events-none text-light" />
+          <span className="absolute right-5 top-12 pointer-events-none text-light">
+            <Icon.ArrowDown />
+          </span>
         </div>
       </div>
       <AlbumsList

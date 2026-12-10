@@ -5,7 +5,7 @@ import { useAuthState } from 'react-firebase-hooks/auth'
 import { auth } from '../services/firebase'
 import { Link } from 'react-router-dom'
 import AlbumsList from '../components/Albums/AlbumsList'
-import { FaChevronDown } from 'react-icons/fa'
+import { Icon } from '@oscarsolerpastor/spinnest-ds'
 
 const UserAlbumsPage = () => {
   const { userAlbums, fetchUserAlbums, removeAlbum } = useAlbums()
@@ -100,7 +100,9 @@ const UserAlbumsPage = () => {
             <option value="yearAsc">Año (más antiguos)</option>
             <option value="genre">Género</option>
           </select>
-          <FaChevronDown className="absolute right-5 top-12 mt-1 pointer-events-none text-light" />
+          <span className="absolute right-5 top-12 pointer-events-none text-light">
+            <Icon.ArrowDown />
+          </span>
         </div>
       </div>
       {userAlbums.length > 0 ? (
