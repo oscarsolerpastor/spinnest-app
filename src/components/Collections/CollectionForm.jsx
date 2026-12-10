@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Button, Message } from '@oscarsolerpastor/spinnest-ds'
 
 const CollectionForm = ({
   initialName = '',
@@ -111,31 +112,18 @@ const CollectionForm = ({
           ))}
         </div>
       </div>
-      {error && <p className="text-red-500">{error}</p>}
-      <div className="space-x-2">
-        <button
-          type="submit"
-          className="mt-2 px-4 py-2 text-black rounded-full font-medium bg-primary hover:bg-accent text-lg font-medium"
-        >
-          {submitButtonText}
-        </button>
+      {error && <Message message={error} />}
+      <div className="mt-2 flex flex-wrap gap-2">
+        <Button type="submit" label={submitButtonText} />
         {onDelete && (
-          <button
-            type="button"
-            onClick={onDelete}
-            className="mt-2 px-4 py-2 text-black rounded-full font-medium bg-red-500 hover:bg-red-700 text-lg font-medium"
-          >
-            Eliminar Colección
-          </button>
+          <Button variant="danger" label="Eliminar Colección" onPress={onDelete} />
         )}
         {onCancel && (
-          <button
-            type="button"
-            onClick={onCancel}
-            className="px-4 py-2 bg-dark text-neutralaccent hover:text-light rounded hover:bg-dark"
-          >
-            Volver a Colecciones
-          </button>
+          <Button
+            variant="ghost"
+            label="Volver a Colecciones"
+            onPress={onCancel}
+          />
         )}
       </div>
     </form>

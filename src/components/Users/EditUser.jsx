@@ -7,6 +7,7 @@ import {
   sendEmailVerification
 } from 'firebase/auth'
 import { useNavigate } from 'react-router-dom'
+import { Button, Message } from '@oscarsolerpastor/spinnest-ds'
 import { auth, db } from '../../services/firebase'
 import { useAuthState } from 'react-firebase-hooks/auth'
 
@@ -119,21 +120,14 @@ const EditUser = () => {
           className="mb-4 p-4 text-lg block w-full border-none rounded bg-darkaccent focus:outline-none focus:ring-2 focus:ring-primary active:outline-none active:ring-2 active:ring-primary"
         />
       </div>
-      {error && <p className="text-red-500">{error}</p>}
-      <div className="flex space-x-2">
-        <button
-          type="submit"
-          className="mt-2 px-4 py-2 text-black rounded-full font-medium bg-primary hover:bg-accent text-lg font-medium"
-        >
-          Guardar cambios
-        </button>
-        <button
-          type="button"
-          onClick={handleDeleteAccount}
-          className="mt-2 px-4 py-2 text-black rounded-full font-medium bg-red-500 hover:bg-red-600 text-lg font-medium"
-        >
-          Borrar cuenta
-        </button>
+      {error && <Message message={error} />}
+      <div className="mt-2 flex flex-wrap gap-2">
+        <Button type="submit" label="Guardar cambios" />
+        <Button
+          variant="danger"
+          label="Borrar cuenta"
+          onPress={handleDeleteAccount}
+        />
       </div>
     </form>
   )

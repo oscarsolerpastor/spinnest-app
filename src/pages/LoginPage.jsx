@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react'
 import { signInWithEmailAndPassword } from 'firebase/auth'
 import { auth } from '../services/firebase'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
+import { Button, Link, Message } from '@oscarsolerpastor/spinnest-ds'
 import { useAuthState } from 'react-firebase-hooks/auth'
 
 const LoginPage = () => {
@@ -69,19 +70,17 @@ const LoginPage = () => {
             className="mb-4 p-4 text-lg block w-full border-none rounded bg-darkaccent focus:outline-none focus:ring-2 focus:ring-primary active:outline-none active:ring-2 active:ring-primary"
           />
         </div>
-        {error && <p className="text-red-500">{error}</p>}
-        <button
-          type="submit"
-          disabled={loading}
-          className="mt-2 w-full px-4 py-2 text-black rounded-full font-medium bg-primary hover:bg-accent text-lg font-medium"
-        >
-          {loading ? 'Iniciando sesión...' : 'Iniciar sesión'}
-        </button>
+        {error && <Message message={error} />}
+        <div className="mt-2">
+          <Button
+            type="submit"
+            label={loading ? 'Iniciando sesión...' : 'Iniciar sesión'}
+            isDisabled={loading}
+          />
+        </div>
         <p className="mt-4 block text-center">
           ¿No tienes cuenta?{' '}
-          <Link to="/register" className="text-primary hover:underline">
-            Regístrate aquí
-          </Link>
+          <Link href="/register" label="Regístrate aquí" />
         </p>
       </form>
     </div>

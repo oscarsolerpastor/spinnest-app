@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom'
+import { Button } from '@oscarsolerpastor/spinnest-ds'
 import EditUser from '../components/Users/EditUser'
 
 const EditProfilePage = () => {
@@ -12,12 +13,9 @@ const EditProfilePage = () => {
     <div>
       <h2 className="text-2xl font-medium mb-4">Editar Perfil</h2>
       <EditUser />
-      <button
-        onClick={handleCancel}
-        className="mt-4 px-4 py-2 text-light rounded"
-      >
-        Cancelar
-      </button>
+      <div className="mt-4">
+        <Button variant="ghost" label="Cancelar" onPress={handleCancel} />
+      </div>
     </div>
   )
 }

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { useParams, useNavigate, Link } from 'react-router-dom'
+import { useParams, useNavigate } from 'react-router-dom'
 import { useAuthState } from 'react-firebase-hooks/auth'
 import { auth, db } from '../services/firebase'
 import { useAlbums } from '../contexts/AlbumsContext'
@@ -11,7 +11,7 @@ import {
   addToWishlist,
   removeFromWishlist
 } from '../services/api'
-import { Icon } from '@oscarsolerpastor/spinnest-ds'
+import { Button, Icon, Link, Message } from '@oscarsolerpastor/spinnest-ds'
 import { doc, getDoc } from 'firebase/firestore'
 
 const AlbumDetailsPage = ({ showCollectedBy = true }) => {
@@ -61,10 +61,7 @@ const AlbumDetailsPage = ({ showCollectedBy = true }) => {
     fetchAlbum()
   }, [id, currentUser, wishlist])
 
-  const handleMyAlbumsClick = async e => {
-    e.stopPropagation()
-    e.preventDefault()
-
+  const handleMyAlbumsClick = async () => {
     if (!currentUser?.uid) return
 
     if (isInMyAlbums) {
@@ -91,10 +88,7 @@ const AlbumDetailsPage = ({ showCollectedBy = true }) => {
     }
   }
 
-  const handleWishlistClick = async e => {
-    e.stopPropagation()
-    e.preventDefault()
-
+  const handleWishlistClick = async () => {
     if (!currentUser?.uid) return
 
     if (isInWishlist) {
@@ -131,7 +125,7 @@ const AlbumDetailsPage = ({ showCollectedBy = true }) => {
   }
 
   if (loading) return <p>Cargando...</p>
-  if (error) return <p className="text-red-500">{error}</p>
+  if (error) return <Message message={error} />
   if (!album) return <p>Álbum no encontrado.</p>
 
   return (
@@ -225,11 +219,9 @@ const AlbumDetailsPage = ({ showCollectedBy = true }) => {
               ? album.userNames.map((name, index) => (
                   <Link
                     key={index}
-                    to={`/user/${album.userIds[index]}`}
-                    className="text-primary hover:underline"
-                  >
-                    {name}
-                  </Link>
+                    href={`/user/${album.userIds[index]}`}
+                    label={name}
+                  />
                 ))
               : 'N/A'}
           </p>
@@ -241,44 +233,32 @@ const AlbumDetailsPage = ({ showCollectedBy = true }) => {
               ? wishlistUserNames.map((user, index) => (
                   <Link
                     key={index}
-                    to={`/user/${user.id}`}
-                    className="text-primary hover:underline"
-                  >
-                    {user.name}
-                  </Link>
+                    href={`/user/${user.id}`}
+                    label={user.name}
+                  />
                 ))
               : 'N/A'}
           </p>
         )}
-        <div className="flex items-center gap-3">
-          <button
-            onClick={handleMyAlbumsClick}
-            className={`mt-4 px-4 py-2 text-black rounded-full font-medium ${
-              isInMyAlbums
-                ? 'bg-neutral hover:bg-neutralaccent'
-                : 'bg-primary hover:bg-accent'
-            } text-lg font-medium`}
-          >
-            {isInMyAlbums ? 'Eliminar de mis albums' : 'Añadir a mis albums'}
-          </button>
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <Button
+            variant={isInMyAlbums ? 'secondary' : 'primary'}
+            label={isInMyAlbums ? 'Eliminar de mis albums' : 'Añadir a mis albums'}
+            onPress={handleMyAlbumsClick}
+          />
           {!isInMyAlbums && (
-            <button
-              onClick={handleWishlistClick}
-              className="mt-4 text-light rounded flex items-center justify-center"
-            >
-              <span className="mr-2">
-                {isInWishlist ? <Icon.HeartFilled /> : <Icon.Heart />}
-              </span>
-              {isInWishlist ? 'Eliminar de wishlist' : 'Añadir a wishlist'}
-            </button>
+            <Button
+              variant="ghost"
+              label={isInWishlist ? 'Eliminar de wishlist' : 'Añadir a wishlist'}
+              showIcon
+              icon={isInWishlist ? <Icon.HeartFilled /> : <Icon.Heart />}
+              onPress={handleWishlistClick}
+            />
           )}
         </div>
-        <button
-          onClick={handleBackClick}
-          className="mt-6 text-neutralaccent hover:text-light rounded-full font-medium text-lg font-medium"
-        >
-          Volver
-        </button>
+        <div className="mt-6">
+          <Button variant="ghost" label="Volver" onPress={handleBackClick} />
+        </div>
       </div>
     </div>
   )

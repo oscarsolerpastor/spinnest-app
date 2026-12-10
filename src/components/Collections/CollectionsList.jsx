@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import CollectionItem from './CollectionItem'
 import { useCollections } from '../../contexts/CollectionsContext'
+import { Message } from '@oscarsolerpastor/spinnest-ds'
 
 const CollectionsList = ({ userId, collections, onClick, allUsers }) => {
   const [collectionsState, setCollectionsState] = useState(collections || [])
@@ -48,7 +49,11 @@ const CollectionsList = ({ userId, collections, onClick, allUsers }) => {
   }
 
   if (error) {
-    return <p className="text-red-500 mt-4">{error}</p>
+    return (
+      <div className="mt-4">
+        <Message message={error} />
+      </div>
+    )
   }
 
   return (

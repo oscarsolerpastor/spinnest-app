@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { useParams } from 'react-router-dom'
+import { Button } from '@oscarsolerpastor/spinnest-ds'
 import { doc, getDoc } from 'firebase/firestore'
 import { db, auth } from '../services/firebase'
 import { useMessages } from '../contexts/MessagesContext'
@@ -112,7 +113,7 @@ const UserMessagesPage = () => {
             {typingUserName} está escribiendo...
           </p>
         )}
-        <div className="flex items-center p-4 border-t border-darkaccent">
+        <div className="flex items-center gap-2 p-4 border-t border-darkaccent">
           <input
             type="text"
             value={message}
@@ -128,12 +129,7 @@ const UserMessagesPage = () => {
             }}
             className="flex-1 p-4 text-lg border-none rounded-full bg-darkaccent focus:outline-none focus:ring-2 focus:ring-primary active:outline-none active:ring-2 active:ring-primary"
           />
-          <button
-            onClick={handleSend}
-            className="ml-2 px-4 py-2 text-black rounded-full font-medium bg-primary hover:bg-accent text-lg font-medium"
-          >
-            Enviar
-          </button>
+          <Button label="Enviar" onPress={handleSend} />
         </div>
       </div>
     </div>

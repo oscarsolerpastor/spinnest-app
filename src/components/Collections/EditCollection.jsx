@@ -4,6 +4,7 @@ import { useCollections } from '../../contexts/CollectionsContext'
 import { useUser } from '../../contexts/UserContext'
 import CollectionForm from './CollectionForm'
 import { getAlbumsByUser } from '../../services/api'
+import { Message } from '@oscarsolerpastor/spinnest-ds'
 
 const EditCollection = () => {
   const { id } = useParams()
@@ -86,7 +87,7 @@ const EditCollection = () => {
   }
 
   if (error) {
-    return <p className="text-red-500">{error}</p>
+    return <Message message={error} />
   }
 
   return (

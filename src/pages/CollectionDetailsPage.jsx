@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { useNavigate, useParams, Link } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
+import { Button, Link, Message } from '@oscarsolerpastor/spinnest-ds'
 import { useAuthState } from 'react-firebase-hooks/auth'
 import { auth } from '../services/firebase'
 import AlbumsList from '../components/Albums/AlbumsList'
@@ -51,7 +52,7 @@ const CollectionDetailsPage = () => {
   }
 
   if (error) {
-    return <p className="text-red-500">{error}</p>
+    return <Message message={error} />
   }
 
   if (!collection) {
@@ -67,9 +68,7 @@ const CollectionDetailsPage = () => {
         <h1 className="text-2xl font-bold mb-4">{collection.name}</h1>
         <p>
           <strong>Creada por:</strong>{' '}
-          <Link to={`/user/${userId}`} className="text-primary hover:underline">
-            {userName}
-          </Link>
+          <Link href={`/user/${userId}`} label={userName} />
         </p>
         <p>
           <strong>Descripción:</strong> {collection.description}
@@ -87,20 +86,17 @@ const CollectionDetailsPage = () => {
           showMyAlbumsButton={false}
         />
         {isOwner && (
-          <button
-            onClick={() => navigate(`/edit-collection/${id}`)}
-            className="mt-2 px-4 py-2 text-black rounded-full font-medium bg-primary hover:bg-accent text-lg font-bold"
-          >
-            Editar Colección
-          </button>
+          <div className="mt-2">
+            <Button
+              label="Editar Colección"
+              onPress={() => navigate(`/edit-collection/${id}`)}
+            />
+          </div>
         )}
       </div>
-      <button
-        onClick={handleBackClick}
-        className="mt-6 text-light rounded-full font-medium text-lg font-bold"
-      >
-        Volver
-      </button>
+      <div className="mt-6">
+        <Button variant="ghost" label="Volver" onPress={handleBackClick} />
+      </div>
     </div>
   )
 }

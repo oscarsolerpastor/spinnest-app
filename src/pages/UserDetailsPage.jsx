@@ -2,7 +2,8 @@ import { useState, useEffect } from 'react'
 import { doc, getDoc } from 'firebase/firestore'
 import { auth, db } from '../services/firebase'
 import { useAuthState } from 'react-firebase-hooks/auth'
-import { useNavigate, Link } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
+import { Button, Link } from '@oscarsolerpastor/spinnest-ds'
 import { signOut } from 'firebase/auth'
 
 const UserDetailsPage = () => {
@@ -47,24 +48,17 @@ const UserDetailsPage = () => {
       <p className="mb-4">
         <strong>Email:</strong> {email}
       </p>
-      <button
-        onClick={handleEditProfile}
-        className="mt-2 px-4 py-2 text-black rounded-full font-medium bg-primary hover:bg-accent text-lg font-medium"
-      >
-        Editar Perfil
-      </button>
-      <button
-        onClick={handleSignOut}
-        className="mt-2 ml-4 px-4 py-2 text-black rounded-full font-medium bg-neutral hover:bg-neutralaccent text-lg font-medium"
-      >
-        Cerrar sesión
-      </button>
-      <Link
-        to={`/user/${user?.uid}`}
-        className="mt-4 block text-primary hover:underline"
-      >
-        Ver mi perfil
-      </Link>
+      <div className="mt-2 flex flex-wrap gap-4">
+        <Button label="Editar Perfil" onPress={handleEditProfile} />
+        <Button
+          variant="secondary"
+          label="Cerrar sesión"
+          onPress={handleSignOut}
+        />
+      </div>
+      <p className="mt-4">
+        <Link href={`/user/${user?.uid}`} label="Ver mi perfil" />
+      </p>
     </div>
   )
 }
