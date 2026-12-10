@@ -1,0 +1,27 @@
+# Mantiene la app al día con el sistema de diseño (@oscarsolerpastor/spinnest-ds).
+# Cada día mira si hay una versión nueva en GitHub Packages y abre una PR.
+# El workflow CI la fusiona si pasa el lint y el build y no es major.
+#
+# Requiere el secreto de Dependabot DS_PACKAGES_TOKEN (Settings → Secrets and
+# variables → Dependabot): un token classic con solo read:packages.
+version: 2
+
+registries:
+  github-packages:
+    type: npm-registry
+    url: https://npm.pkg.github.com
+    token: ${{ secrets.DS_PACKAGES_TOKEN }}
+
+updates:
+  - package-ecosystem: npm
+    directory: /
+    registries:
+      - github-packages
+    schedule:
+      interval: daily
+    # Solo el sistema de diseño: el resto de dependencias se actualiza a mano.
+    allow:
+      - dependency-name: '@oscarsolerpastor/spinnest-ds'
+    commit-message:
+      prefix: chore
+      include: scope
