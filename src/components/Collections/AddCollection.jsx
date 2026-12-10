@@ -4,6 +4,7 @@ import { useUser } from '../../contexts/UserContext'
 import { useCollections } from '../../contexts/CollectionsContext' // Importa el contexto de colecciones
 import CollectionForm from './CollectionForm'
 import { useNavigate } from 'react-router-dom'
+import { Message } from '@oscarsolerpastor/spinnest-ds'
 
 const AddCollection = () => {
   const { user } = useUser()
@@ -59,7 +60,7 @@ const AddCollection = () => {
   }
 
   if (error) {
-    return <p className="text-red-500">{error}</p>
+    return <Message message={error} />
   }
 
   return (

@@ -7,12 +7,12 @@ import {
   removeFromWishlist,
   getCollections
 } from '../services/api'
-import { useNavigate, Link } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { useAlbums } from '../contexts/AlbumsContext'
 import AlbumsList from '../components/Albums/AlbumsList'
 import CollectionsList from '../components/Collections/CollectionsList'
 import UsersList from '../components/Users/UsersList'
-import { Icon } from '@oscarsolerpastor/spinnest-ds'
+import { Icon, Link } from '@oscarsolerpastor/spinnest-ds'
 
 const ExplorePage = () => {
   const { allAlbums, fetchAllAlbums } = useAlbums()
@@ -99,9 +99,9 @@ const ExplorePage = () => {
     <div>
       <h1 className="text-2xl font-medium mb-4">Explorar</h1>
       <h2 className="text-xl font-medium mb-2">Todos los álbumes</h2>
-      <Link to="/add-album" className="text-primary hover:underline mb-4 block">
-        Añadir un nuevo álbum
-      </Link>
+      <p className="mb-4">
+        <Link href="/add-album" label="Añadir un nuevo álbum" />
+      </p>
       <div className="flex flex-col md:flex-row items-center gap-5 w-full">
         <div className="w-full md:w-80">
           <label className="block text-sm font-medium text-light mb-3">
@@ -147,12 +147,9 @@ const ExplorePage = () => {
       />
 
       <h2 className="text-xl font-medium mb-2">Todas las colecciones</h2>
-      <Link
-        to="/add-collection"
-        className="text-primary hover:underline mb-4 block"
-      >
-        Añadir nueva colección
-      </Link>
+      <p className="mb-4">
+        <Link href="/add-collection" label="Añadir nueva colección" />
+      </p>
       <CollectionsList
         collections={collections}
         onClick={handleCollectionClick}

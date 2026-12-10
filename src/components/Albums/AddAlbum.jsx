@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { searchAlbums, getAlbumDetails } from '../../services/discogs'
 import AlbumsList from '../Albums/AlbumsList'
+import { Message } from '@oscarsolerpastor/spinnest-ds'
 
 const AddAlbum = ({ handleSaveAlbum }) => {
   const [artist, setArtist] = useState('')
@@ -110,7 +111,7 @@ const AddAlbum = ({ handleSaveAlbum }) => {
         className="mb-4 p-4 text-lg border-none rounded bg-darkaccent focus:outline-none focus:ring-2 focus:ring-primary active:outline-none active:ring-2 active:ring-primary"
       />
       {loading && <p>🔄 Cargando resultados...</p>}
-      {error && <p className="text-red-500">{error}</p>}
+      {error && <Message message={error} />}
 
       {searchResults.length > 0 && (
         <AlbumsList

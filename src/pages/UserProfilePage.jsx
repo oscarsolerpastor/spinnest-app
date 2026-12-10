@@ -17,7 +17,7 @@ import {
   getCollectionsByUser,
   getFollowingUsers
 } from '../services/api'
-import { Icon } from '@oscarsolerpastor/spinnest-ds'
+import { Button, Icon } from '@oscarsolerpastor/spinnest-ds'
 
 const UserProfilePage = () => {
   const { userId: selectedUserId } = useParams()
@@ -149,29 +149,21 @@ const UserProfilePage = () => {
         {currentUser && currentUser.uid !== selectedUserId && (
           <div className="mb-6 flex items-end font-medium gap-6">
             {following ? (
-              <button
-                onClick={handleUnfollow}
-                className="px-4 py-2 bg-neutral text-dark rounded-full hover:bg-neutralaccent"
-              >
-                Dejar de seguir
-              </button>
+              <Button
+                variant="secondary"
+                label="Dejar de seguir"
+                onPress={handleUnfollow}
+              />
             ) : (
-              <button
-                onClick={handleFollow}
-                className="px-4 py-2 bg-primary text-dark text-medium rounded-full hover:bg-accent"
-              >
-                Seguir
-              </button>
+              <Button label="Seguir" onPress={handleFollow} />
             )}
-            <button
-              onClick={handleSendMessage}
-              className="py-2 mt-3 text-light flex items-center"
-            >
-              <span className="mr-2">
-                <Icon.Mail />
-              </span>
-              Enviar mensaje
-            </button>
+            <Button
+              variant="ghost"
+              label="Enviar mensaje"
+              showIcon
+              icon={<Icon.Mail />}
+              onPress={handleSendMessage}
+            />
           </div>
         )}
       </div>

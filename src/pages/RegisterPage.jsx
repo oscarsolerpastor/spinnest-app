@@ -2,7 +2,8 @@ import { useState, useEffect } from 'react'
 import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth'
 import { auth, db } from '../services/firebase'
 import { doc, setDoc } from 'firebase/firestore'
-import { useNavigate, Link } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
+import { Button, Link, Message } from '@oscarsolerpastor/spinnest-ds'
 import { useAuthState } from 'react-firebase-hooks/auth'
 
 const RegisterPage = () => {
@@ -95,19 +96,17 @@ const RegisterPage = () => {
             className="mb-4 p-4 text-lg block w-full border-none rounded bg-darkaccent focus:outline-none focus:ring-2 focus:ring-primary active:outline-none active:ring-2 active:ring-primary"
           />
         </div>
-        {error && <p className="text-red-500">{error}</p>}
-        <button
-          type="submit"
-          disabled={loading}
-          className="mt-2 w-full px-4 py-2 text-black rounded-full font-medium bg-primary hover:bg-accent text-lg font-medium"
-        >
-          {loading ? 'Registrando usuario...' : 'Regístrate'}
-        </button>
+        {error && <Message message={error} />}
+        <div className="mt-2">
+          <Button
+            type="submit"
+            label={loading ? 'Registrando usuario...' : 'Regístrate'}
+            isDisabled={loading}
+          />
+        </div>
         <p className="mt-4 block text-center">
           ¿Tienes cuenta?{' '}
-          <Link to="/login" className="text-primary hover:underline">
-            Inicia sesión
-          </Link>
+          <Link href="/login" label="Inicia sesión" />
         </p>
       </form>
     </div>

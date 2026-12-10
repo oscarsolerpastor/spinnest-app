@@ -3,15 +3,16 @@ import { useAlbums } from '../contexts/AlbumsContext'
 import { removeFromMyAlbums } from '../services/api'
 import { useAuthState } from 'react-firebase-hooks/auth'
 import { auth } from '../services/firebase'
-import { Link } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import AlbumsList from '../components/Albums/AlbumsList'
-import { Icon } from '@oscarsolerpastor/spinnest-ds'
+import { Button, Icon } from '@oscarsolerpastor/spinnest-ds'
 
 const UserAlbumsPage = () => {
   const { userAlbums, fetchUserAlbums, removeAlbum } = useAlbums()
   const [user] = useAuthState(auth)
   const [searchTerm, setSearchTerm] = useState('')
   const [sortCriteria, setSortCriteria] = useState('dateAddedDesc')
+  const navigate = useNavigate()
   const [setError] = useState('')
 
   useEffect(() => {
@@ -65,11 +66,12 @@ const UserAlbumsPage = () => {
   return (
     <div>
       <h1 className="text-2xl font-medium mb-4">Tus álbumes</h1>
-      <Link to="/add-album">
-        <button className="my-2 px-4 py-2 text-black rounded-full font-medium bg-primary hover:bg-accent text-lg font-medium">
-          Añadir nuevo álbum
-        </button>
-      </Link>
+      <div className="my-2">
+        <Button
+          label="Añadir nuevo álbum"
+          onPress={() => navigate('/add-album')}
+        />
+      </div>
       <div className="flex flex-col md:flex-row items-center gap-5 my-4 w-full">
         <div className="w-full md:w-80">
           <label className="block text-sm font-medium text-light mb-3">

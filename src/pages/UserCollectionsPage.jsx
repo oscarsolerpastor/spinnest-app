@@ -1,12 +1,14 @@
 import { useAuthState } from 'react-firebase-hooks/auth'
 import { auth } from '../services/firebase'
-import { Link } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
+import { Button } from '@oscarsolerpastor/spinnest-ds'
 import CollectionsList from '../components/Collections/CollectionsList'
 import { useCollections } from '../contexts/CollectionsContext'
 
 const UserCollectionsPage = () => {
   const [user] = useAuthState(auth)
   const { collections } = useCollections()
+  const navigate = useNavigate()
 
   const userCollections = collections.filter(
     collection => collection.userId === user?.uid
@@ -15,11 +17,12 @@ const UserCollectionsPage = () => {
   return (
     <div>
       <h1 className="text-2xl font-medium mb-4">Tus colecciones</h1>
-      <Link to="/add-collection">
-        <button className="mt-2 px-4 py-2 text-black rounded-full font-medium bg-primary hover:bg-accent text-lg font-medium">
-          Añadir colección
-        </button>
-      </Link>
+      <div className="mt-2">
+        <Button
+          label="Añadir colección"
+          onPress={() => navigate('/add-collection')}
+        />
+      </div>
       {userCollections.length > 0 ? (
         <CollectionsList collections={userCollections} />
       ) : (

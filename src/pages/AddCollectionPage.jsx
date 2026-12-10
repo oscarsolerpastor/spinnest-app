@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { createCollection, getAlbumsByUser } from '../services/api'
 import { useUser } from '../contexts/UserContext'
 import CollectionForm from '../components/Collections/CollectionForm'
+import { Message } from '@oscarsolerpastor/spinnest-ds'
 
 const AddCollectionPage = () => {
   const { user } = useUser()
@@ -54,7 +55,7 @@ const AddCollectionPage = () => {
   }
 
   if (error) {
-    return <p className="text-red-500">{error}</p>
+    return <Message message={error} />
   }
 
   return (
