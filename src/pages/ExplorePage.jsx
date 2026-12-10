@@ -12,7 +12,8 @@ import { useAlbums } from '../contexts/AlbumsContext'
 import AlbumsList from '../components/Albums/AlbumsList'
 import CollectionsList from '../components/Collections/CollectionsList'
 import UsersList from '../components/Users/UsersList'
-import { Icon, Link } from '@oscarsolerpastor/spinnest-ds'
+import { Link, TextField } from '@oscarsolerpastor/spinnest-ds'
+import { albumSortOptions } from '../constants/albumSortOptions'
 
 const ExplorePage = () => {
   const { allAlbums, fetchAllAlbums } = useAlbums()
@@ -104,37 +105,22 @@ const ExplorePage = () => {
       </p>
       <div className="flex flex-col md:flex-row items-center gap-5 w-full">
         <div className="w-full md:w-80">
-          <label className="block text-sm font-medium text-light mb-3">
-            Buscar:
-          </label>
-          <input
-            type="text"
-            placeholder="Buscar por artista o álbum"
+          <TextField
+            label="Buscar"
+            type="search"
             value={searchTerm}
-            onChange={e => setSearchTerm(e.target.value)}
-            className="mb-4 p-4 text-lg border-none rounded bg-darkaccent focus:outline-none focus:ring-2 focus:ring-primary active:outline-none active:ring-2 active:ring-primary w-full"
+            onChange={setSearchTerm}
+            placeholder="Buscar por artista o álbum"
           />
         </div>
-        <div className="w-full md:w-80 relative">
-          <label className="block text-sm font-medium text-light mb-3">
-            Ordenar por:
-          </label>
-          <select
+        <div className="w-full md:w-80">
+          <TextField
+            label="Ordenar por"
+            variant="select"
+            items={albumSortOptions}
             value={sortCriteria}
-            onChange={e => setSortCriteria(e.target.value)}
-            className="mb-4 p-4 text-lg text-neutralaccent border-none rounded bg-darkaccent focus:outline-none focus:ring-2 focus:ring-primary active:outline-none active:ring-2 active:ring-primary w-full appearance-none"
-          >
-            <option value="artistAsc">Artista (de la A a la Z)</option>
-            <option value="artistDesc">Artista (de la Z a la A)</option>
-            <option value="albumAsc">Álbum (de la A a la Z)</option>
-            <option value="albumDesc">Álbum (de la Z a la A)</option>
-            <option value="yearDesc">Año (más nuevos)</option>
-            <option value="yearAsc">Año (más antiguos)</option>
-            <option value="genre">Género</option>
-          </select>
-          <span className="absolute right-5 top-12 pointer-events-none text-light">
-            <Icon.ArrowDown />
-          </span>
+            onChange={setSortCriteria}
+          />
         </div>
       </div>
       <AlbumsList

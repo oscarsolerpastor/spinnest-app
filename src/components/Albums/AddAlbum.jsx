@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { searchAlbums, getAlbumDetails } from '../../services/discogs'
 import AlbumsList from '../Albums/AlbumsList'
-import { Message } from '@oscarsolerpastor/spinnest-ds'
+import { Message, TextField } from '@oscarsolerpastor/spinnest-ds'
 
 const AddAlbum = ({ handleSaveAlbum }) => {
   const [artist, setArtist] = useState('')
@@ -90,26 +90,21 @@ const AddAlbum = ({ handleSaveAlbum }) => {
     handleSaveAlbum(selectedAlbum)
   }
 
-  const handleKeyDown = e => {
-    if (e.key === 'Enter') {
-      e.preventDefault()
-    }
-  }
-
   return (
-    <form className="flex flex-col mx-auto">
+    // La búsqueda va mientras se escribe: Enter no envía el formulario.
+    <form className="flex flex-col mx-auto" onSubmit={e => e.preventDefault()}>
       <h2 className="text-xl font-medium mb-4">
         Busca álbumes por artista o álbum
       </h2>
-      <label className="mb-2 font-medium">Artista o álbum:</label>
-      <input
-        type="text"
-        placeholder="Nombre del artista o del álbum"
-        value={artist}
-        onChange={e => setArtist(e.target.value)}
-        onKeyDown={handleKeyDown}
-        className="mb-4 p-4 text-lg border-none rounded bg-darkaccent focus:outline-none focus:ring-2 focus:ring-primary active:outline-none active:ring-2 active:ring-primary"
-      />
+      <div className="mb-4">
+        <TextField
+          label="Artista o álbum"
+          type="search"
+          value={artist}
+          onChange={setArtist}
+          placeholder="Nombre del artista o del álbum"
+        />
+      </div>
       {loading && <p>🔄 Cargando resultados...</p>}
       {error && <Message message={error} />}
 

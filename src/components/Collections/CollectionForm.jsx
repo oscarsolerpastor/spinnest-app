@@ -1,6 +1,16 @@
 import { useState } from 'react'
-import { Button, Message } from '@oscarsolerpastor/spinnest-ds'
+import {
+  AlbumSelector,
+  Button,
+  Message,
+  TextField
+} from '@oscarsolerpastor/spinnest-ds'
 
+
+const privacyOptions = [
+  { id: 'public', label: 'Pública' },
+  { id: 'private', label: 'Privada' }
+]
 const CollectionForm = ({
   initialName = '',
   initialDescription = '',
@@ -39,76 +49,46 @@ const CollectionForm = ({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4 max-w-3xl mx-0">
-      <div>
-        <label className="block text-sm font-medium text-light mb-2">
-          Nombre:
-        </label>
-        <input
-          type="text"
-          value={name}
-          placeholder="Nombre de la colección"
-          onChange={e => setName(e.target.value)}
-          required
-          className="mb-4 p-4 text-lg block w-full border-none rounded bg-darkaccent focus:outline-none focus:ring-2 focus:ring-primary active:outline-none active:ring-2 active:ring-primary"
-        />
-      </div>
-      <div>
-        <label className="block text-sm font-medium text-light mb-2">
-          Descripción:
-        </label>
-        <textarea
-          value={description}
-          placeholder="Descripción de la colección"
-          onChange={e => setDescription(e.target.value)}
-          className="mb-4 p-4 text-lg block w-full border-none rounded bg-darkaccent focus:outline-none focus:ring-2 focus:ring-primary active:outline-none active:ring-2 active:ring-primary h-40"
-        />
-      </div>
-      <div>
-        <label className="block text-sm font-medium text-light mb-2">
-          Privacidad:
-        </label>
-        <select
-          value={privacy}
-          onChange={e => setPrivacy(e.target.value)}
-          className="mb-4 p-4 text-lg block w-full border-none rounded bg-darkaccent focus:outline-none focus:ring-2 focus:ring-primary active:outline-none active:ring-2 active:ring-primary"
+      <TextField
+        label="Nombre"
+        value={name}
+        onChange={setName}
+        placeholder="Nombre de la colección"
+        isRequired
+      />
+      <TextField
+        label="Descripción"
+        variant="multiline"
+        value={description}
+        onChange={setDescription}
+        placeholder="Descripción de la colección"
+      />
+      <TextField
+        label="Privacidad"
+        variant="select"
+        items={privacyOptions}
+        value={privacy}
+        onChange={setPrivacy}
+      />
+      {/* Grupo temporal hasta que el sistema de diseño tenga uno: oscarsolerpastor/spinnest-ds#32 */}
+      <div role="group" aria-labelledby="collection-albums-label">
+        <p
+          id="collection-albums-label"
+          className="text-sm font-medium text-light mb-2"
         >
-          <option value="public">Pública</option>
-          <option value="private">Privada</option>
-        </select>
-      </div>
-      <div>
-        <label className="block text-sm font-medium text-light mb-2">
-          Álbums:
-        </label>
+          Álbumes
+        </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
           {userAlbums.map(album => (
-            <div
+            <AlbumSelector
               key={album.id}
-              onClick={() => handleAlbumChange(album)}
-              className={`flex flex-col items-center p-4 rounded-md cursor-pointer ${
-                selectedAlbums.some(a => a.id === album.id)
-                  ? 'border-2 border-primary bg-dark box-border'
-                  : 'bg-darkaccent hover:bg-dark'
-              }`}
-            >
-              <input
-                type="checkbox"
-                checked={selectedAlbums.some(a => a.id === album.id)}
-                onChange={() => handleAlbumChange(album)}
-                className="hidden"
-              />
-              <img
-                src={album.image}
-                alt={album.name}
-                className="w-24 h-24 rounded-md mb-2"
-              />
-              <span className="text-light truncate text-center">
-                {album.name}
-              </span>
-              <span className="text-neutral truncate text-center">
-                {album.artist}
-              </span>
-            </div>
+              name={album.name}
+              artist={album.artist}
+              coverSrc={album.image}
+              value={album.id}
+              isSelected={selectedAlbums.some(a => a.id === album.id)}
+              onChange={() => handleAlbumChange(album)}
+            />
           ))}
         </div>
       </div>

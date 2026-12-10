@@ -3,7 +3,7 @@ import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth'
 import { auth, db } from '../services/firebase'
 import { doc, setDoc } from 'firebase/firestore'
 import { useNavigate } from 'react-router-dom'
-import { Button, Link, Message } from '@oscarsolerpastor/spinnest-ds'
+import { Button, Link, Message, TextField } from '@oscarsolerpastor/spinnest-ds'
 import { useAuthState } from 'react-firebase-hooks/auth'
 
 const RegisterPage = () => {
@@ -57,46 +57,34 @@ const RegisterPage = () => {
       <p className="mb-4">Comparte tu colección de discos con tus amigos</p>
       <form onSubmit={handleRegister} className="space-y-4">
         <h2 className="text-2xl font-medium mb-2">Registro</h2>
-        <div>
-          <label className="block text-sm font-medium text-light mb-3">
-            Nombre:
-          </label>
-          <input
-            type="text"
-            value={name}
-            placeholder="Escribe tu nombre"
-            onChange={e => setName(e.target.value)}
-            required
-            className="mb-4 p-4 text-lg block w-full bg-darkaccent rounded-md shadow-sm focus:ring-primary focus:border-primary sm:text-sm"
-          />
-        </div>
-        <div>
-          <label className="block text-sm font-medium text-light mb-3">
-            Email:
-          </label>
-          <input
-            type="email"
-            value={email}
-            placeholder="Escribe tu email"
-            onChange={e => setEmail(e.target.value)}
-            required
-            className="mb-4 p-4 text-lg block w-full border-none rounded bg-darkaccent focus:outline-none focus:ring-2 focus:ring-primary active:outline-none active:ring-2 active:ring-primary"
-          />
-        </div>
-        <div>
-          <label className="block text-sm font-medium text-light mb-3">
-            Contraseña:
-          </label>
-          <input
-            type="password"
-            value={password}
-            placeholder="Escribe tu contraseña"
-            onChange={e => setPassword(e.target.value)}
-            required
-            className="mb-4 p-4 text-lg block w-full border-none rounded bg-darkaccent focus:outline-none focus:ring-2 focus:ring-primary active:outline-none active:ring-2 active:ring-primary"
-          />
-        </div>
+        <TextField
+          label="Nombre"
+          value={name}
+          onChange={setName}
+          placeholder="Escribe tu nombre"
+          autoComplete="name"
+          isRequired
+        />
+        <TextField
+          label="Email"
+          type="email"
+          value={email}
+          onChange={setEmail}
+          placeholder="Escribe tu email"
+          autoComplete="email"
+          isRequired
+        />
+        <TextField
+          label="Contraseña"
+          type="password"
+          value={password}
+          onChange={setPassword}
+          placeholder="Escribe tu contraseña"
+          autoComplete="new-password"
+          isRequired
+        />
         {error && <Message message={error} />}
+        {/* Sin ancho completo hasta decidirlo: oscarsolerpastor/spinnest-ds#29 */}
         <div className="mt-2">
           <Button
             type="submit"
