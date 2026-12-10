@@ -4,7 +4,7 @@ import { useCollections } from '../../contexts/CollectionsContext'
 import { useUser } from '../../contexts/UserContext'
 import CollectionForm from './CollectionForm'
 import { getAlbumsByUser } from '../../services/api'
-import { Message } from '@oscarsolerpastor/spinnest-ds'
+import { Link, Message } from '@oscarsolerpastor/spinnest-ds'
 
 const EditCollection = () => {
   const { id } = useParams()
@@ -16,6 +16,9 @@ const EditCollection = () => {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [userAlbums, setUserAlbums] = useState([])
+  // Solo quien creó la colección puede editarla. Firestore ya impide guardar,
+  // pero sin esto el formulario aparecía para cualquiera.
+  const [isOwner, setIsOwner] = useState(false)
 
   useEffect(() => {
     const fetchCollection = async () => {
@@ -25,7 +28,9 @@ const EditCollection = () => {
           throw new Error('Colección no encontrada')
         }
         setCollection(data)
+        setIsOwner(data.userId === user.uid)
         setError('')
+        return data
       } catch {
         setError(
           'Hubo un error al cargar la colección. Por favor, inténtalo de nuevo.'
@@ -50,8 +55,9 @@ const EditCollection = () => {
     if (!collectionsLoaded) return
 
     if (user && user.uid) {
-      fetchCollection()
-      fetchUserAlbums()
+      fetchCollection().then(data => {
+        if (data?.userId === user.uid) fetchUserAlbums()
+      })
     } else {
       setError('Usuario no autenticado.')
       setLoading(false)
@@ -93,6 +99,17 @@ const EditCollection = () => {
 
   if (error) {
     return <Message message={error} />
+  }
+
+  if (!isOwner) {
+    return (
+      <div className="flex flex-col gap-4">
+        <Message message="Solo quien creó la colección puede editarla." />
+        <p>
+          <Link href={`/collection/${id}`} label="Ver la colección" />
+        </p>
+      </div>
+    )
   }
 
   return (
