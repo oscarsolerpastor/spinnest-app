@@ -11,9 +11,20 @@ import {
 import { collection, query, where, onSnapshot } from 'firebase/firestore'
 import { db } from '../../services/firebase'
 import { useNavigate } from 'react-router-dom'
-import { Icon } from '@oscarsolerpastor/spinnest-ds'
+import { Link, UserCard } from '@oscarsolerpastor/spinnest-ds'
 
-const UsersList = ({ userId, filterType }) => {
+const plural = (count, one, many) => `${count} ${count === 1 ? one : many}`
+
+// «3 álbumes y 1 colección», el resumen que muestra UserCard.
+const userSummary = (albums = 0, collections = 0) =>
+  `${plural(albums, 'álbum', 'álbumes')} y ${plural(
+    collections,
+    'colección',
+    'colecciones'
+  )}`
+
+// headingLevel: nivel del nombre de cada usuario, uno por debajo del título de la sección.
+const UsersList = ({ userId, filterType, headingLevel = 3 }) => {
   const [users, setUsers] = useState([])
   const [following, setFollowing] = useState([])
   const [followers, setFollowers] = useState([])
@@ -132,10 +143,6 @@ const UsersList = ({ userId, filterType }) => {
     }
   }
 
-  const handleUserClick = userId => {
-    navigate(`/user/${userId}`)
-  }
-
   const filteredUsers = () => {
     switch (filterType) {
       case 'followers':
@@ -156,58 +163,32 @@ const UsersList = ({ userId, filterType }) => {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 py-4">
       {filteredUsersList.length > 0 ? (
-        filteredUsersList.map(u => (
-          <div
-            key={u.id}
-            onClick={() => handleUserClick(u.id)}
-            className="rounded-2xl p-4 cursor-pointer mb-5 transition-transform transform hover:bg-darkaccent"
-          >
-            <div className="flex justify-between items-center">
-              <div>
-                <p className="font-medium text-lg truncate">{u.name}</p>
-                <p className="text-light truncate">
-                  {userAlbums[u.id] || 0} álbums y {userCollections[u.id] || 0}{' '}
-                  colecciones
-                </p>
+        filteredUsersList.map(u => {
+          const isFollowing = following.some(f => f.followingId === u.id)
+          return (
+            // UserCard aún no enlaza al perfil: el enlace va aparte hasta
+            // oscarsolerpastor/spinnest-ds#33.
+            <div key={u.id} className="flex flex-col gap-2">
+              <UserCard
+                username={u.name}
+                summary={userSummary(userAlbums[u.id], userCollections[u.id])}
+                isFollowing={isFollowing}
+                onFollowPress={() =>
+                  isFollowing ? handleUnfollow(u.id) : handleFollow(u.id)
+                }
+                onMessagePress={() => handleSendMessage(u.id)}
+                headingLevel={headingLevel}
+              />
+              <div className="px-4">
+                <Link
+                  href={`/user/${u.id}`}
+                  label="Ver perfil"
+                  aria-label={`Ver perfil de ${u.name}`}
+                />
               </div>
             </div>
-            <div className="space-x-2 mt-4">
-              {following.some(f => f.followingId === u.id) ? (
-                <button
-                  onClick={e => {
-                    e.stopPropagation()
-                    handleUnfollow(u.id)
-                  }}
-                  className="px-4 py-2 bg-neutral text-dark rounded-full hover:bg-neutralaccent"
-                >
-                  Dejar de seguir
-                </button>
-              ) : (
-                <button
-                  onClick={e => {
-                    e.stopPropagation()
-                    handleFollow(u.id)
-                  }}
-                  className="px-4 py-2 bg-primary text-dark text-medium rounded-full hover:bg-accent"
-                >
-                  Seguir
-                </button>
-              )}
-              <button
-                onClick={e => {
-                  e.stopPropagation()
-                  handleSendMessage(u.id)
-                }}
-                className="py-2 mt-3 text-light flex items-center"
-              >
-                <span className="mr-2">
-                  <Icon.Mail />
-                </span>
-                Enviar mensaje
-              </button>
-            </div>
-          </div>
-        ))
+          )
+        })
       ) : (
         <p>
           {filterType === 'followers'

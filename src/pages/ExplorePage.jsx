@@ -7,7 +7,6 @@ import {
   removeFromWishlist,
   getCollections
 } from '../services/api'
-import { useNavigate } from 'react-router-dom'
 import { useAlbums } from '../contexts/AlbumsContext'
 import AlbumsList from '../components/Albums/AlbumsList'
 import CollectionsList from '../components/Collections/CollectionsList'
@@ -21,7 +20,6 @@ const ExplorePage = () => {
   const [user] = useAuthState(auth)
   const [searchTerm, setSearchTerm] = useState('')
   const [sortCriteria, setSortCriteria] = useState('dateAddedDesc')
-  const navigate = useNavigate()
 
   useEffect(() => {
     fetchAllAlbums()
@@ -35,10 +33,6 @@ const ExplorePage = () => {
       (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
     )
     setCollections(sortedCollections)
-  }
-
-  const handleCollectionClick = id => {
-    navigate(`/collection/${id}`, { state: { from: '/' } })
   }
 
   const handleAddToWishlist = async album => {
@@ -136,11 +130,7 @@ const ExplorePage = () => {
       <p className="mb-4">
         <Link href="/add-collection" label="Añadir nueva colección" />
       </p>
-      <CollectionsList
-        collections={collections}
-        onClick={handleCollectionClick}
-        allUsers
-      />
+      <CollectionsList collections={collections} allUsers />
 
       <h2 className="text-xl font-medium mb-2">Todos los usuarios</h2>
       {user ? (

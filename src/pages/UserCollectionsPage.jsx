@@ -24,7 +24,7 @@ const UserCollectionsPage = () => {
         />
       </div>
       {userCollections.length > 0 ? (
-        <CollectionsList collections={userCollections} />
+        <CollectionsList collections={userCollections} headingLevel={2} />
       ) : (
         <p className="mt-4">No has añadido ninguna colección todavía.</p>
       )}

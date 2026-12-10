@@ -12,7 +12,7 @@ const FollowersPage = () => {
   return (
     <div>
       <h1 className="text-2xl font-medium mb-4">Seguidores</h1>
-      <UsersList userId={user.uid} filterType="followers" />
+      <UsersList userId={user.uid} filterType="followers" headingLevel={2} />
     </div>
   )
 }
