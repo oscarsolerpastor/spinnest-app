@@ -28,6 +28,7 @@ La UI sale de [`@oscarsolerpastor/spinnest-ds`](https://github.com/oscarsolerpas
 - **Solo tokens.** Nada de `#hex`, `rgb()` ni medidas a mano. Para estilos propios se usan las variables del sistema de diseño (`var(--color-text-primary)`, `var(--space-4)`…).
 - **Tailwind es temporal.** Su tema apunta a los tokens (`tailwind.config.js`), y el objetivo es quitarlo. No añadas colores ni valores nuevos al tema. Para código nuevo, mejor componentes del sistema de diseño y CSS con tokens que clases de Tailwind.
 - Los componentes son de react-aria: los botones usan `onPress` (no `onClick`) y los enlaces usan `href`. `src/app/AriaRouterProvider.jsx` hace que esos enlaces naveguen con react-router sin recargar la página.
+- `npm run lint` lo vigila: da error si se usan `<button>`, `<a>`, `<input>`, `<textarea>` o `<select>`, el `Link` de react-router, `react-aria-components` o `react-icons`. Las excepciones temporales (en `eslint.config.js` o con `eslint-disable-next-line`) siempre apuntan a la issue de `spinnest-ds` que las resolverá.
 - Los estilos del sistema de diseño (`base.css` y `styles.css`) se importan en `src/main.jsx`, después de `index.css`.
 - Las versiones nuevas del sistema de diseño llegan solas. Dependabot abre una PR cada día si hay versión nueva, y el workflow `CI` la fusiona si pasa el lint y el build y no es *major*. Las *major* se revisan a mano, leyendo antes las Releases del sistema de diseño.
 

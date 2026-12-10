@@ -115,6 +115,7 @@ const UserMessagesPage = () => {
         )}
         <div className="flex items-center gap-2 p-4 border-t border-darkaccent">
           {/* Campo propio hasta que el sistema de diseño tenga uno para el chat: oscarsolerpastor/spinnest-ds#31 */}
+          {/* eslint-disable-next-line no-restricted-syntax -- oscarsolerpastor/spinnest-ds#31 */}
           <input
             type="text"
             aria-label="Mensaje"

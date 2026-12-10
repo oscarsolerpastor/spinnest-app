@@ -180,14 +180,13 @@ const AlbumDetailsPage = ({ showCollectedBy = true }) => {
         <p className="text-lg text-light">
           Credits: {album.credits || 'Créditos no disponibles'}
         </p>
-        <a
+        {/* Enlaces externos sin aviso de pestaña nueva: oscarsolerpastor/spinnest-ds#34 */}
+        <Link
           href={album.discogs_url}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-primary hover:underline"
-        >
-          View on Discogs
-        </a>
+          label="Ver en Discogs"
+        />
         <ol className="list-decimal list-inside text-lg text-light mt-4">
           {Array.isArray(album.tracklist)
             ? album.tracklist.map((track, index) => (
@@ -200,14 +199,12 @@ const AlbumDetailsPage = ({ showCollectedBy = true }) => {
             <h4 className="text-2xl font-medium text-light">Videos</h4>
             {album.videos.map((video, index) => (
               <div key={index} className="mt-2">
-                <a
+                <Link
                   href={video.uri}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-primary hover:underline"
-                >
-                  {video.title}
-                </a>
+                  label={video.title}
+                />
               </div>
             ))}
           </div>
