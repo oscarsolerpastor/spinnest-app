@@ -41,13 +41,38 @@ const RouterApp = () => {
                     <DefaultLayout>
                       <Routes>
                         <Route path="/" element={<HomePage />} />
-                        <Route path="/followers" element={<FollowersPage />} />
-                        <Route path="/following" element={<FollowingPage />} />
+                        <Route
+                          path="/followers"
+                          element={
+                            <PrivateRoute>
+                              <FollowersPage />
+                            </PrivateRoute>
+                          }
+                        />
+                        <Route
+                          path="/following"
+                          element={
+                            <PrivateRoute>
+                              <FollowingPage />
+                            </PrivateRoute>
+                          }
+                        />
                         <Route
                           path="/user/:userId"
-                          element={<UserProfilePage />}
+                          element={
+                            <PrivateRoute>
+                              <UserProfilePage />
+                            </PrivateRoute>
+                          }
                         />
-                        <Route path="/feed" element={<FeedPage />} />
+                        <Route
+                          path="/feed"
+                          element={
+                            <PrivateRoute>
+                              <FeedPage />
+                            </PrivateRoute>
+                          }
+                        />
                         <Route
                           path="/add-album"
                           element={
@@ -64,7 +89,14 @@ const RouterApp = () => {
                             </PrivateRoute>
                           }
                         />
-                        <Route path="/album/:id" element={<AlbumDetailsPage />} />
+                        <Route
+                          path="/album/:id"
+                          element={
+                            <PrivateRoute>
+                              <AlbumDetailsPage />
+                            </PrivateRoute>
+                          }
+                        />
                         <Route
                           path="/add-collection"
                           element={
