@@ -5,6 +5,7 @@ import { doc, getDoc } from 'firebase/firestore'
 import { db, auth } from '../services/firebase'
 import { useMessages } from '../contexts/MessagesContext'
 import { useAuthState } from 'react-firebase-hooks/auth'
+import usePageTitle from '../hooks/usePageTitle'
 
 const UserMessagesPage = () => {
   const { conversationId } = useParams()
@@ -25,6 +26,8 @@ const UserMessagesPage = () => {
     handleTyping,
     handleBlur
   } = useMessages()
+
+  usePageTitle(userName && `Mensajes con ${userName}`)
 
   useEffect(() => {
     const fetchUserName = async () => {
@@ -76,7 +79,7 @@ const UserMessagesPage = () => {
 
   return (
     <div className="max-w-6xl mx-auto">
-      <h2 className="text-xl font-medium mb-4">Mensajes con {userName}</h2>
+      <h1 className="text-2xl font-medium mb-4">Mensajes con {userName}</h1>
       <div className="flex flex-col h-full">
         <div className="flex-1 overflow-y-auto p-4">
           {messages.map(msg => (

@@ -13,6 +13,7 @@ import CollectionsList from '../components/Collections/CollectionsList'
 import UsersList from '../components/Users/UsersList'
 import { Link, TextField } from '@oscarsolerpastor/spinnest-ds'
 import { albumSortOptions } from '../constants/albumSortOptions'
+import usePageTitle from '../hooks/usePageTitle'
 
 const ExplorePage = () => {
   const { allAlbums, fetchAllAlbums } = useAlbums()
@@ -20,6 +21,8 @@ const ExplorePage = () => {
   const [user] = useAuthState(auth)
   const [searchTerm, setSearchTerm] = useState('')
   const [sortCriteria, setSortCriteria] = useState('dateAddedDesc')
+
+  usePageTitle('Explorar')
 
   useEffect(() => {
     fetchAllAlbums()

@@ -13,6 +13,7 @@ import {
 } from '../services/api'
 import { Button, Icon, Link, Message } from '@oscarsolerpastor/spinnest-ds'
 import { doc, getDoc } from 'firebase/firestore'
+import usePageTitle from '../hooks/usePageTitle'
 
 const AlbumDetailsPage = ({ showCollectedBy = true }) => {
   const { id } = useParams()
@@ -27,6 +28,8 @@ const AlbumDetailsPage = ({ showCollectedBy = true }) => {
   const { addAlbum, removeAlbum } = useAlbums()
   const { wishlist, addToWishlistContext, removeFromWishlistContext } =
     useWishlist()
+
+  usePageTitle(album?.name)
 
   useEffect(() => {
     const fetchAlbum = async () => {
@@ -138,7 +141,7 @@ const AlbumDetailsPage = ({ showCollectedBy = true }) => {
         />
       </div>
       <div className="overflow-y-auto">
-        <h3 className="my-4 text-3xl font-medium text-light">{album.name}</h3>
+        <h1 className="my-4 text-3xl font-medium text-light">{album.name}</h1>
         <p className="text-lg text-light">
           {album.artist || 'Artista desconocido'}
         </p>
@@ -196,7 +199,7 @@ const AlbumDetailsPage = ({ showCollectedBy = true }) => {
         </ol>
         {album.videos?.length > 0 && (
           <div className="mt-4">
-            <h4 className="text-2xl font-medium text-light">Videos</h4>
+            <h2 className="text-2xl font-medium text-light">Vídeos</h2>
             {album.videos.map((video, index) => (
               <div key={index} className="mt-2">
                 <Link

@@ -18,6 +18,7 @@ import {
   getFollowingUsers
 } from '../services/api'
 import { Button, Icon } from '@oscarsolerpastor/spinnest-ds'
+import usePageTitle from '../hooks/usePageTitle'
 
 const UserProfilePage = () => {
   const { userId: selectedUserId } = useParams()
@@ -28,6 +29,8 @@ const UserProfilePage = () => {
   const [currentUser] = useAuthState(auth)
   const [following, setFollowing] = useState(false)
   const [userName, setUserName] = useState('usuario')
+
+  usePageTitle(userName !== 'usuario' && `Perfil de ${userName}`)
 
   useEffect(() => {
     if (allAlbums && allAlbums.length > 0) {

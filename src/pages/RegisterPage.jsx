@@ -5,6 +5,7 @@ import { doc, setDoc } from 'firebase/firestore'
 import { useNavigate } from 'react-router-dom'
 import { Button, Link, Message, TextField } from '@oscarsolerpastor/spinnest-ds'
 import { useAuthState } from 'react-firebase-hooks/auth'
+import usePageTitle from '../hooks/usePageTitle'
 
 const RegisterPage = () => {
   const [name, setName] = useState('')
@@ -14,6 +15,8 @@ const RegisterPage = () => {
   const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
   const [user] = useAuthState(auth)
+
+  usePageTitle('Registro')
 
   useEffect(() => {
     if (user) {

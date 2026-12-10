@@ -3,12 +3,15 @@ import { createCollection, getAlbumsByUser } from '../services/api'
 import { useUser } from '../contexts/UserContext'
 import CollectionForm from '../components/Collections/CollectionForm'
 import { Message } from '@oscarsolerpastor/spinnest-ds'
+import usePageTitle from '../hooks/usePageTitle'
 
 const AddCollectionPage = () => {
   const { user } = useUser()
   const [userAlbums, setUserAlbums] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+
+  usePageTitle('Añadir colección')
 
   useEffect(() => {
     const fetchUserAlbums = async () => {

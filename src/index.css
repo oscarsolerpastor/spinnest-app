@@ -7,3 +7,10 @@
 body {
   min-height: 100vh;
 }
+
+/* El foco que RouteFocus pone en el h1 al cambiar de página no necesita
+   anillo: el h1 no es un control. Si el navegador decide mostrarlo (foco desde
+   teclado), se respeta. */
+[tabindex='-1']:focus:not(:focus-visible) {
+  outline: none;
+}

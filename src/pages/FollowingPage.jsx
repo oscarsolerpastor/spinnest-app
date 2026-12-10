@@ -1,9 +1,12 @@
 import { useAuthState } from 'react-firebase-hooks/auth'
 import { auth } from '../services/firebase'
 import UsersList from '../components/Users/UsersList'
+import usePageTitle from '../hooks/usePageTitle'
 
 const FollowingPage = () => {
   const [user] = useAuthState(auth)
+
+  usePageTitle('Siguiendo')
 
   if (!user) {
     return <div>Cargando...</div>
