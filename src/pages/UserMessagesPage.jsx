@@ -4,6 +4,7 @@ import { Button } from '@oscarsolerpastor/spinnest-ds'
 import { doc, getDoc } from 'firebase/firestore'
 import { db, auth } from '../services/firebase'
 import { useMessages } from '../contexts/MessagesContext'
+import { useConversations } from '../contexts/ConversationsContext'
 import { useAuthState } from 'react-firebase-hooks/auth'
 import usePageTitle from '../hooks/usePageTitle'
 
@@ -26,6 +27,7 @@ const UserMessagesPage = () => {
     handleTyping,
     handleBlur
   } = useMessages()
+  const { markAsRead } = useConversations()
 
   usePageTitle(userName && `Mensajes con ${userName}`)
 
@@ -56,6 +58,11 @@ const UserMessagesPage = () => {
     }
 
     if (user && conversationId) {
+      // Se marca aquí y no al pulsar en la lista, para que también cuente
+      // al entrar por la URL o al abrir la conversación en otra pestaña.
+      markAsRead(conversationId).catch(error =>
+        console.error('No se pudo marcar la conversación como leída:', error)
+      )
       fetchMessages(conversationId)
       const unsubscribeMessages = subscribeToMessages(conversationId)
       subscribeToTyping(conversationId)
