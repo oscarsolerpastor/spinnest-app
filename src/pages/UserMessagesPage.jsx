@@ -58,11 +58,6 @@ const UserMessagesPage = () => {
     }
 
     if (user && conversationId) {
-      // Se marca aquí y no al pulsar en la lista, para que también cuente
-      // al entrar por la URL o al abrir la conversación en otra pestaña.
-      markAsRead(conversationId).catch(error =>
-        console.error('No se pudo marcar la conversación como leída:', error)
-      )
       fetchMessages(conversationId)
       const unsubscribeMessages = subscribeToMessages(conversationId)
       subscribeToTyping(conversationId)
@@ -73,6 +68,16 @@ const UserMessagesPage = () => {
       }
     }
   }, [user, conversationId])
+
+  // Se marca aquí y no al pulsar en la lista, para que también cuente al
+  // entrar por la URL o al abrir la conversación en otra pestaña. Se vuelve a
+  // marcar cuando llega un mensaje con la conversación abierta.
+  useEffect(() => {
+    if (!user || !conversationId) return
+    markAsRead(conversationId).catch(error =>
+      console.error('No se pudo marcar la conversación como leída:', error)
+    )
+  }, [user, conversationId, messages.length, markAsRead])
 
   const handleSend = async () => {
     await handleSendMessage(conversationId, message)

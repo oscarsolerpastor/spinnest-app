@@ -12,7 +12,7 @@ import {
   orderBy,
   setDoc
 } from './firebase'
-import { auth } from './firebase'
+import { arrayUnion, deleteField } from 'firebase/firestore'
 
 const albumsCollectionName = 'albums'
 const collectionsCollectionName = 'collections'
@@ -32,7 +32,7 @@ export const createConversation = async participants => {
   const colRef = collection(db, conversationsCollectionName)
   const data = await addDoc(colRef, {
     participants,
-    read: false,
+    readBy: [],
     lastMessage: '',
     lastMessageTimestamp: new Date()
   })
@@ -68,19 +68,23 @@ export const addMessage = async (conversationId, senderId, text) => {
   await updateConversation(conversationIdToUse, {
     lastMessage: text,
     lastMessageTimestamp: new Date(),
-    read: senderId === auth.currentUser.uid
+    // Quien envía ya lo ha leído; el resto lo leerá al abrir la conversación.
+    readBy: [senderId],
+    // Campo antiguo: se borra al escribir en la conversación.
+    read: deleteField()
   })
 
   return data.id
 }
 
 // MARK CONVERSATION AS READ
-export const markConversationAsRead = async conversationId => {
+export const markConversationAsRead = async (conversationId, userId) => {
   const docRef = doc(db, conversationsCollectionName, conversationId)
   const docSnapshot = await getDoc(docRef)
-  if (docSnapshot.exists()) {
+  if (docSnapshot.exists() && !docSnapshot.data().readBy?.includes(userId)) {
     await updateDoc(docRef, {
-      read: true
+      readBy: arrayUnion(userId),
+      read: deleteField()
     })
   }
 }
