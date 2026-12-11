@@ -1,4 +1,10 @@
-import { createContext, useContext, useState, useEffect } from 'react'
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useState,
+  useEffect
+} from 'react'
 import { useAuthState } from 'react-firebase-hooks/auth'
 import { auth, db } from '../services/firebase'
 import {
@@ -10,6 +16,7 @@ import {
   getDoc
 } from 'firebase/firestore'
 import { getConversationsByUser, markConversationAsRead } from '../services/api'
+import { isConversationRead } from '../utils/conversations'
 
 const ConversationsContext = createContext()
 
@@ -66,7 +73,7 @@ export const ConversationsProvider = ({ children }) => {
       setConversations(convos)
 
       const unreadConvos = convos.filter(
-        convo => !convo.readBy || !convo.readBy.includes(user.uid)
+        convo => !isConversationRead(convo, user.uid)
       )
       setUnreadCount(unreadConvos.length)
     })
@@ -74,9 +81,13 @@ export const ConversationsProvider = ({ children }) => {
     return () => unsubscribe()
   }, [user])
 
-  const markAsRead = async conversationId => {
-    await markConversationAsRead(conversationId, user.uid)
-  }
+  const markAsRead = useCallback(
+    async conversationId => {
+      if (!user) return
+      await markConversationAsRead(conversationId, user.uid)
+    },
+    [user]
+  )
 
   return (
     <ConversationsContext.Provider

@@ -2,6 +2,7 @@ import { Link } from '@oscarsolerpastor/spinnest-ds'
 import { useConversations } from '../contexts/ConversationsContext'
 import { auth } from '../services/firebase'
 import usePageTitle from '../hooks/usePageTitle'
+import { isConversationRead } from '../utils/conversations'
 
 const UserConversationsPage = () => {
   const { conversations } = useConversations()
@@ -15,8 +16,7 @@ const UserConversationsPage = () => {
         {conversations.length > 0 ? (
           <ul className="space-y-2">
             {conversations.map(convo => {
-              // El estado de leído no funciona todavía: ver #23.
-              const isRead = convo.readBy?.includes(auth.currentUser.uid)
+              const isRead = isConversationRead(convo, auth.currentUser.uid)
               const summaryId = `conversation-${convo.id}-summary`
 
               return (
