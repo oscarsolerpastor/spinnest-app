@@ -10,7 +10,9 @@ App para que coleccionistas organicen sus discos de vinilo y los compartan con o
 | `npm run build` | Build de producción en `dist/`. |
 | `npm run lint` | ESLint. Tiene que acabar con 0 errores. |
 
-Las claves de Firebase van en `.env.local` (`VITE_API_KEY`, `VITE_PROJECT_ID`…). Nunca se suben al repo.
+Las claves de Firebase van en `.env.local` (`VITE_API_KEY`, `VITE_PROJECT_ID`…). Nunca se suben al repo. [`.env.example`](.env.example) lista las variables sin valores. Las previews de Vercel usan un proyecto de Firebase de pruebas y no el de producción: ver [`docs/firebase-entornos.md`](docs/firebase-entornos.md).
+
+Todo lo que empieza por `VITE_` acaba en el JavaScript que se descarga el navegador. Ahí no puede ir ningún secreto.
 
 ### Instalar dependencias
 
