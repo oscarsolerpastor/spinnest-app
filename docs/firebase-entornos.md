@@ -34,9 +34,11 @@ Se hace una vez.
 
 En *Settings* → *Environment Variables* del proyecto de Vercel:
 
-- Añade las variables `VITE_*` de Firebase del proyecto de pruebas, marcando solo **Preview**.
+- Si las variables `VITE_*` de Firebase ya existen para *Production and Preview*, edítalas primero (**Edit**) y quita **Preview**: Vercel no deja tener dos entradas con la misma clave en el mismo entorno.
+- Añade las del proyecto de pruebas con **Add Environment Variable** → pega el contenido de `.env.example` relleno, marcando solo **Preview**.
+- Vercel avisará de que las variables con prefijo `VITE_` son públicas. Para la configuración web de Firebase es lo esperado: lo que protege los datos son las reglas. Pero nunca pongas ahí un secreto.
 - Comprueba que las de **Production** siguen apuntando a `spinnest-43c1d`.
-- Haz un *Redeploy* de una preview para comprobarlo: la app debe dejar registrarse e iniciar sesión.
+- Haz un *Redeploy* de una preview, sin la caché de compilación, para comprobarlo: la app debe dejar registrarse e iniciar sesión.
 
 ## Datos de prueba
 
