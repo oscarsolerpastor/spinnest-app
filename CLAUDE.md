@@ -39,3 +39,5 @@ La UI sale de [`@oscarsolerpastor/spinnest-ds`](https://github.com/oscarsolerpas
 - Nunca se trabaja en `main`. Todo entra por PR desde una rama `<tipo>/<descripcion-en-kebab-case>` (`feat/`, `fix/`, `chore/`, `refactor/`, `docs/`).
 - Cada PR pasa el workflow `CI` (lint y build).
 - Los textos de la interfaz están en español.
+
+@AGENTS.md
